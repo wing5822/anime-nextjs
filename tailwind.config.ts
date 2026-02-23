@@ -8,7 +8,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        'score-high': '#90EE90',
+        'score-high': '#008800',
         'score-medium': '#FFD700',
         'score-low': '#FF6B6B',
       },

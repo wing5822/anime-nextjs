@@ -13,7 +13,7 @@ export function ScoreBadge({ score }: IScoreBadgeProps) {
         : 'text-score-low';
 
   return (
-    <span className={cn('text-sm font-bold', colorClass)}>
+    <span className={cn('text-sm font-bold rounded bg-black p-2', colorClass)}>
       {score}%
     </span>
   );

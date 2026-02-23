@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 
-import { ApolloProvider } from '@/lib/apollo-provider';
+import { Provider } from "@/lib/apollo-provider";
+
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
@@ -22,7 +23,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <ApolloProvider>
+        <Provider>
           <div className="min-h-screen flex flex-col">
             <Header />
             <div className="flex-1">
@@ -30,7 +31,7 @@ export default function RootLayout({
             </div>
             <Footer />
           </div>
-        </ApolloProvider>
+        </Provider>
       </body>
     </html>
   );
