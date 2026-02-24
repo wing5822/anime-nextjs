@@ -9,5 +9,5 @@ export const useGetAnimeDetail = (id: number) => {
     { variables: { id } },
   );
 
-  return { data, isLoading: loading, error };
+  return { data, loading, error };
 };
