@@ -1,3 +1,6 @@
+import { SortMode } from '@/constants/sort';
+
+
 export interface ITitle {
   english: string | null;
   romaji: string;
@@ -35,4 +38,7 @@ export interface IGetAnimeSearchQueryResponse {
 export interface IGetAnimeSearchQueryVariables {
   page?: number;
   perPage?: number;
+  search?: string;
+  sort?: SortMode[];
 }
+

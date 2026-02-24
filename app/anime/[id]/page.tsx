@@ -1,6 +1,6 @@
 'use client';
-import { useQuery } from "@apollo/client/react";
-import { GET_ANIME_DETAIL, IGetAnimeDetailQueryResponse } from '@/hooks/useGetAnimeDetail';
+
+import { GET_ANIME_DETAIL, IGetAnimeDetailQueryResponse,useGetAnimeDetail  } from '@/hooks/useGetAnimeDetail';
 import { AnimeDetail } from '@/components/AnimeDetail';
 
 interface IAnimePageProps {
@@ -10,14 +10,7 @@ interface IAnimePageProps {
 }
 
 export default function AnimePage({ params }: IAnimePageProps) {
-   const { loading, error, data } = useQuery<IGetAnimeDetailQueryResponse>(
-      GET_ANIME_DETAIL,
-      {
-        variables: {
-          id: parseInt(params.id, 10),
-        },
-      }
-    );
+   const { data, loading, error } = useGetAnimeDetail(parseInt(params.id, 10));
 
     if (loading) {
     return (

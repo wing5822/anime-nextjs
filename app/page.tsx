@@ -1,26 +1,21 @@
 'use client';
-import { GET_ANIME_SEARCH, IGetAnimeSearchQueryResponse } from '@/hooks/useGetAnimeSearch';
-import { useQuery } from "@apollo/client/react";
+import { useGetAnimeSearch } from '@/hooks/useGetAnimeSearch';
 import { AnimeGrid } from '@/components/AnimeGrid';
 import { useSearchParams } from 'next/dist/client/components/navigation';
 import SearchBar from '@/components/SearchBar/SearchBar';
+import { SortMode, DEFAULT_SORT } from '@/constants/sort';
 
 export default function HomePage() {
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get('q')?.trim() || '';
-  const sortMode = searchParams.get('sort') as any || 'TRENDING_DESC';
-  
- const { loading, error, data } = useQuery<IGetAnimeSearchQueryResponse>(
-    GET_ANIME_SEARCH,
-    {
-      variables: {
-        page: 1,
-        perPage: 12,
-        search: searchQuery || undefined,
-        sort: [sortMode], // dynamic sort!
-      },
-    }
-  );
+  const sortMode = (searchParams.get('sort') as SortMode) || DEFAULT_SORT;
+
+  const { loading, error, data } = useGetAnimeSearch({
+    page: 1,
+    perPage: 12,
+    search: searchQuery || undefined,
+    sort: [ sortMode as SortMode || DEFAULT_SORT],  // Ensure it's typed correctly
+  });
   const anime = data?.Page?.media ?? [];
 
   if (!searchQuery) {

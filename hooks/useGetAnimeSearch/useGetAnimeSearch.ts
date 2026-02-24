@@ -9,5 +9,5 @@ export const useGetAnimeSearch = (variables?: IGetAnimeSearchQueryVariables) => 
     { variables: { page: 1, perPage: 20, ...variables } },
   );
 
-  return { data, isLoading: loading, error };
+  return { data, loading: loading, error };
 };

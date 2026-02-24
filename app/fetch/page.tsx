@@ -1,18 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import { useQuery } from '@apollo/client';
-
-import { GET_ANIME_LIST } from '@/hooks/useGetAnimeList';
-import type { IAnimeMedia, IGetAnimeListQueryResponse } from '@/hooks/useGetAnimeList';
+import { useGetAnimeList } from '@/hooks/useGetAnimeList';
 
 export default function FetchPage() {
-  //const [animeList, setAnimeList] = useState<IAnimeMedia[]>([]);
-
-  const { loading, error, data } =useQuery<IGetAnimeListQueryResponse>(GET_ANIME_LIST, {
-    variables: { page: 1, perPage: 10 },
-   
-  });
+  const { loading, error, data } = useGetAnimeList({ page: 1, perPage: 10 });
 
   const animeList = data?.Page?.media ?? [];
 
